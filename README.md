@@ -1,29 +1,24 @@
-# VR Rato v1
+# RatoVR
+Celular Android como headset VR para SteamVR.
 
-## Gerar o APK
-**GitHub (sem instalar nada):** crie um repositório, envie todo o conteúdo desta pasta
-(inclusive `.github`), abra a aba **Actions** e baixe o artefato `VrRato-apk`.
+## Gerar APK e driver
+Envie tudo ao GitHub (inclusive `.github`). Na aba **Actions**, baixe `RatoVR-apk` e `RatoVR-driver`.
 
-**Android Studio:** abra a pasta e clique em Run.
+## Instalar
+1. Extraia `RatoVR-driver` em `pc/ratovr/` e rode `pc/INSTALAR_DRIVER.bat` como administrador.
+2. Instale o APK no celular.
 
-## Controles
-| Ação | Mão | Controle | Celular |
-|---|---|---|---|
-| Mover cursor | indicador | analógico | - |
-| Clicar | pinça (polegar + indicador) | A / R2 | toque na tela |
-| Menu | botão MENU | B / Start | volume - |
-| Recentralizar | fechar e abrir o menu | Y | volume + |
+## Cabo USB (sem Apollo)
+1. No PC: Python 3, FFmpeg e ADB no PATH. No celular: depuração USB ligada e cabo conectado.
+2. Abra o SteamVR, depois `python pc/ratovr_usb.py` (para outro monitor: `python pc/ratovr_usb.py 1920 0 1920 1080`).
+3. No app, toque em **Cabo USB**. O monitor capturado deve ser o escolhido em SteamVR > RatoVR > Headset.
 
-## Tela única
-No menu, toque em **Tela única** para usar sem VR box (a escolha fica salva).
-Nesse modo, tocar na tela clica onde o dedo encostar.
+Por cabo vão a imagem e a rotação da cabeça. Mãos e controles ainda exigem rede (Wi-Fi ou ancoragem USB).
+Depois de usar o cabo, digite de novo o IP do PC para voltar ao Wi-Fi.
 
-## Limites da v1
-- Abrir um app sai do VR (ele aparece em tela normal).
-- Imagem igual nos dois olhos (sem profundidade 3D).
-- Joy-Con: só botões e analógico; sem movimento.
+## Créditos
+Baseado no **StormVR**, de **OLUKE** (https://github.com/oluke0f-art). Streaming: **Moonlight** e **Artemis**.
 
-## Próximos passos (v2)
-1. Apps dentro de janela flutuante: VirtualDisplay + Shizuku para abrir o app nele e injetar toques.
-2. Trocar o desenho em Canvas por OpenGL (mais FPS).
-3. Controle por movimento.
+## Licença
+`LICENSE`: AGPL-3.0. O README original do StormVR cita GPL-3.0; a divergência será confirmada com o autor.
+Os componentes de terceiros mantêm as próprias licenças.
