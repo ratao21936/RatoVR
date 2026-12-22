@@ -1,0 +1,14 @@
+name: driver
+on: [push, workflow_dispatch]
+jobs:
+  driver:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - run: git clone --depth 1 --branch v2.15.6 https://github.com/ValveSoftware/openvr.git sdk
+      - run: cmake -S openvr-driver -B build -A x64 -DOPENVR_SDK="${{ github.workspace }}/sdk"
+      - run: cmake --build build --config Release --target driver_ratovr ratovr_config
+      - shell: bash
+        run: cp -r openvr-driver/web openvr-driver/painel_python openvr-driver/package/ratovr/
+      - uses: actions/upload-artifact@v4
+        with: { name: RatoVR-driver, path: openvr-driver/package/ratovr }
