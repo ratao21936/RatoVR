@@ -1,4 +1,0 @@
-{
-  "file_format_version": "1.0.0",
-  "runtime": { "name": "Rato4VR", "library_path": ".\\rato4vr_openxr.dll" }
-}
